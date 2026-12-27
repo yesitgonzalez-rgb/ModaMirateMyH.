@@ -61,7 +61,7 @@ p { margin: 0 0 1rem; }
 .cabecera { position: sticky; top: 0; z-index: 40; background: rgba(22, 16, 12, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--borde); }
 .cabecera__fila { display: flex; align-items: center; gap: 18px; min-height: 68px; }
 .marca { display: flex; align-items: center; gap: 12px; color: var(--marfil); text-decoration: none; margin-right: auto; }
-.marca__logo { height: 44px; width: auto; border-radius: 8px; border: 1px solid var(--borde); }
+.marca__logo { height: 56px; width: auto; }
 .marca__texto { display: flex; flex-direction: column; line-height: 1.15; }
 .marca__texto strong { font: 600 1.25rem var(--titulos); letter-spacing: 0.04em; }
 .marca__texto small { color: var(--suave); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -95,7 +95,7 @@ p { margin: 0 0 1rem; }
 /* Móvil y tableta: logo, fotografía vertical y texto real. */
 @media (max-width: 860px) {
   .hero__banner { display: none; }
-  .hero__logo { display: block; width: min(56%, 230px); margin: 0 auto 14px; mix-blend-mode: lighten; }
+  .hero__logo { display: block; width: min(52%, 210px); margin: 0 auto 18px; }
   .hero__foto { display: block; width: min(100%, 380px); margin: 0 auto 26px; }
   .hero__foto img { width: 100%; border-radius: 16px; border: 1px solid rgba(8, 168, 216, 0.45); }
   .hero h1 { font-size: clamp(2.2rem, 9vw, 3.4rem); }
@@ -149,7 +149,7 @@ p { margin: 0 0 1rem; }
 .pasos p { color: var(--suave); margin: 0.4rem 0 0; }
 
 .nosotros { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(24px, 5vw, 60px); align-items: center; }
-.nosotros__logo { width: min(100%, 360px); justify-self: center; border-radius: 16px; border: 1px solid var(--borde); }
+.nosotros__logo { width: min(100%, 320px); justify-self: center; }
 .nosotros p { color: var(--suave); }
 
 .seccion--contacto { background: linear-gradient(120deg, var(--nogal-2), var(--nogal)); border-top: 1px solid var(--borde); }
@@ -299,7 +299,7 @@ input[type="date"] { color-scheme: dark; }
 @media (max-width: 360px) {
   .cabecera__fila { gap: 8px; }
   .marca { gap: 8px; }
-  .marca__logo { height: 36px; }
+  .marca__logo { height: 44px; }
   .marca__texto strong { font-size: 0.95rem; }
   .btn-consulta { padding: 0 10px; }
 }
