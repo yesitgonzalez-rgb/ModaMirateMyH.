@@ -74,6 +74,12 @@
   }
 
   // ---------- Formulario por línea comercial ----------
+  // Fecha local de hoy (aaaa-mm-dd): las fechas de eventos no pueden ser pasadas.
+  const hoy = () => {
+    const d = new Date();
+    return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  };
+
   function abrirFormulario(idCategoria) {
     const cat = CATEGORIAS.find((c) => c.id === idCategoria);
     $("#modalTitulo").textContent = cat.titulo;
@@ -91,11 +97,16 @@
       } else if (c.tipo === "textarea") {
         control = el("textarea", { id, name: c.id, rows: 3, maxlength: 400 });
       } else {
-        control = el("input", { id, name: c.id, type: c.tipo, maxlength: 120, min: c.tipo === "number" ? 1 : false });
+        control = el("input", { id, name: c.id, type: c.tipo, maxlength: 120, min: c.tipo === "date" ? hoy() : false });
       }
+      control.setAttribute("aria-describedby", `e-${c.id}`);
+      const error = el("p", { class: "campo__error", id: `e-${c.id}`, hidden: true });
+      control.addEventListener("input", () => {
+        error.hidden = true;
+        control.removeAttribute("aria-invalid");
+      });
       form.append(el("div", { class: "campo" },
-        el("label", { for: id, text: c.etiqueta + (c.requerido ? " *" : "") }), control,
-        el("p", { class: "campo__error", id: `e-${c.id}`, hidden: true, text: "Completa este dato para continuar." })));
+        el("label", { for: id, text: c.etiqueta + (c.requerido ? " *" : "") }), control, error));
     });
 
     form.append(el("div", { class: "modal__acciones" },
@@ -107,11 +118,18 @@
       const datos = {};
       let valido = true;
       cat.campos.forEach((c) => {
-        const valor = form.elements[c.id].value.trim();
-        const falta = c.requerido && !valor;
-        $(`#e-${c.id}`).hidden = !falta;
-        if (falta && valido) form.elements[c.id].focus();
-        if (falta) valido = false;
+        const control = form.elements[c.id];
+        const valor = control.value.trim();
+        let texto = c.requerido && !valor ? "Completa este dato para continuar." : "";
+        // Una fecha a medio escribir llega vacía: se avisa en lugar de descartarla en silencio.
+        if (c.tipo === "date" && control.validity.badInput) texto = "Escribe la fecha completa o déjala en blanco.";
+        else if (c.tipo === "date" && valor && valor < hoy()) texto = "Elige una fecha de hoy en adelante.";
+        const error = $(`#e-${c.id}`);
+        error.textContent = texto;
+        error.hidden = !texto;
+        control.setAttribute("aria-invalid", texto ? "true" : "false");
+        if (texto && valido) control.focus();
+        if (texto) valido = false;
         if (valor) datos[c.id] = valor;
       });
       if (!valido) return;

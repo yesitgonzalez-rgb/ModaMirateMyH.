@@ -116,7 +116,8 @@ const Consulta = (() => {
     const prod = l.producto && producto(l.producto);
     const detalles = cat.campos
       .filter((c) => !cat.enTitulo.includes(c.id) && l.datos[c.id])
-      .map((c) => [ETIQUETAS_CORTAS[c.id] || c.etiqueta, l.datos[c.id]]);
+      .map((c) => [ETIQUETAS_CORTAS[c.id] || c.etiqueta,
+        c.tipo === "date" ? l.datos[c.id].replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3/$2/$1") : l.datos[c.id]]);
     return { categoria: cat.corto, titulo: prod ? prod.nombre : cat.titulo_linea(l.datos), detalles };
   }
 

@@ -30,7 +30,7 @@ const Contacto = (() => {
   function validar(datos) {
     const d = limpiar(datos);
     const errores = {};
-    if (d.nombre.length < 2) errores.nombre = "Escribe tu nombre para que sepamos cómo llamarte.";
+    if (!/\p{L}[^\p{L}]*\p{L}/u.test(d.nombre)) errores.nombre = "Escribe tu nombre para que sepamos cómo llamarte.";
     if (d.telefono) {
       const digitos = d.telefono.replace(/\D/g, "");
       if (!/^[+\d\s().-]+$/.test(d.telefono) || digitos.length < 7 || digitos.length > 15) {

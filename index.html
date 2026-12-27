@@ -10,6 +10,11 @@
   <meta property="og:locale" content="es_CO">
   <meta property="og:title" content="Mírate MYH | Trajes a la medida">
   <meta property="og:description" content="Sastrería a la medida, bodas, grados, smoking y vestidos para eventos, dotaciones empresariales y máquinas de ojales. Cotiza por WhatsApp.">
+  <!-- Vista previa al compartir el enlace. Cambiar la dirección cuando haya dominio oficial. -->
+  <meta property="og:url" content="https://mirate-myh-demo.vercel.app/">
+  <meta property="og:image" content="https://mirate-myh-demo.vercel.app/img/hero-800.jpg">
+  <meta property="og:image:alt" content="Smoking marfil de Mírate MYH sobre un maniquí">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -67,21 +72,28 @@
 
   <main id="contenido">
     <section class="hero" id="inicio" data-wa="Hola, quisiera información sobre sus servicios.">
-      <div class="contenedor hero__fila">
+      <!-- Escritorio (861 px o más): banner aprobado, sin cambios. En pantallas menores no se descarga. -->
+      <picture class="hero__banner">
+        <source media="(min-width: 861px)" srcset="img/banner_mirate_myh_1920x740.png" width="1920" height="740">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1920" height="740" fetchpriority="high"
+             alt="M&amp;H Mírate: alquiler de smoking y dotaciones empresariales. El estilo se diseña a tu medida. Trajes, bodas, grados y eventos.">
+      </picture>
+      <div class="contenedor hero__contenido">
+        <img class="hero__logo" src="img/banner-movil-logo.png" width="400" height="385" loading="lazy"
+             alt="M&amp;H Mírate. Alquiler de smoking, dotaciones empresariales.">
+        <figure class="hero__foto">
+          <img src="img/banner-movil-foto.jpg" width="712" height="816" loading="lazy"
+               alt="Hombre con traje azul oscuro de tres piezas, corbata y pañuelo blanco.">
+        </figure>
         <div class="hero__texto">
-          <p class="etiqueta">Trajes a la medida</p>
-          <h1>Elegancia hecha <em>a tu medida</em></h1>
-          <p class="hero__sub">Sastrería a la medida, vestuario para bodas y grados, smoking y vestidos para eventos, dotaciones empresariales y máquinas de ojales. Arma tu cotización y te respondemos por WhatsApp.</p>
+          <h1>El estilo se diseña <em>a tu medida</em></h1>
+          <p class="hero__lineas">Trajes · Bodas · Grados · Eventos</p>
           <div class="hero__acciones">
             <button class="btn btn--primario" type="button" data-abrir-asistente>Armar mi cotización</button>
             <a class="btn btn--secundario" data-whatsapp href="https://wa.me/573107650998?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" rel="noopener">Escribir por WhatsApp</a>
           </div>
+          <p class="hero__sub">Sastrería a la medida, vestuario para bodas y grados, smoking y vestidos para eventos, dotaciones empresariales y máquinas de ojales. Arma tu cotización y te respondemos por WhatsApp.</p>
         </div>
-        <figure class="hero__visual">
-          <img src="img/hero-1200.jpg" srcset="img/hero-800.jpg 800w, img/hero-1200.jpg 1200w" sizes="(min-width: 900px) 460px, 90vw"
-               width="1200" height="1500" fetchpriority="high"
-               alt="Smoking marfil con solapa negra y chaleco cruzado sobre un maniquí, en una biblioteca de madera. Texto: Moda Mírate MYH.">
-        </figure>
       </div>
     </section>
 
