@@ -216,7 +216,9 @@
           p.titulo ? "" : el("p", { class: "producto__cat", text: CATEGORIAS.find((c) => c.id === p.cat).corto }),
           el("h3", p.titulo ? { class: "producto__titulo", text: p.titulo } : { text: p.encabezado || p.nombre }),
           p.subtitulo ? el("p", { class: "producto__sub", text: p.subtitulo }) : "",
-          el("p", { class: "producto__desc", text: p.descripcion }),
+          el("details", { class: "producto__mas" },
+            el("summary", { text: "Ver detalles" }),
+            el("p", { class: "producto__desc", text: p.descripcion })),
           el("button", { class: "btn btn--primario", type: "button", "data-producto": p.id,
             "aria-label": `Agregar ${p.nombre} al carrito`, text: "Agregar al carrito" }))));
     });
